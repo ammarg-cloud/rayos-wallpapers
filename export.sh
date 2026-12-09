@@ -1,11 +1,13 @@
 #!/bin/sh
-# Publish the "RayOS photos" pack. Drop photos into the folder, then run this.
-# Keep Unsplash's filenames (first-last-<id>-unsplash.jpg): the shell reads the credit from them.
+# Publish the RayOS pack, then run this:
+#   rayos-wallpaper/              "RayOS photos" wallpapers. Keep Unsplash's filenames (first-last-<id>-unsplash.jpg):
+#                                 the shell reads the credit from them.
+#   power-drawer/power-drawer.webp  the power drawer animation on every RayOS machine (exact name).
 set -e
 dir="${1:-$(dirname "$(readlink -f "$0")")}"
 repo=ammarg-cloud/rayos-wallpapers
 mkdir -p "$dir" && cd "$dir"
-[ -n "$(find . -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \))" ] || { echo "No photos in $dir"; exit 1; }
+[ -n "$(find rayos-wallpaper power-drawer -maxdepth 1 -type f 2>/dev/null \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \))" ] || { echo "Nothing in $dir/rayos-wallpaper or $dir/power-drawer"; exit 1; }
 [ -d .git ] || git init -q -b main
 # Same identity as the RayOS repo; global git has none set.
 git config user.name >/dev/null || git config user.name ammarg-cloud
